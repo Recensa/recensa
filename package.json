@@ -1,0 +1,17 @@
+{
+  "name": "recensa",
+  "private": true,
+  "description": "Recensa: independent testing for AI agents, with evidence anyone can check.",
+  "type": "module",
+  "license": "SEE LICENSE IN README.md",
+  "engines": {
+    "node": ">=20"
+  },
+  "workspaces": [
+    "packages/run-record"
+  ],
+  "scripts": {
+    "test": "node packages/run-record/examples/make-example.mjs >/dev/null && git diff --exit-code packages/run-record/examples/run-bundle.json",
+    "verify-example": "node packages/run-record/bin/recensa-verify.mjs packages/run-record/examples/run-bundle.json --offline"
+  }
+}

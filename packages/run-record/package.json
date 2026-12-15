@@ -1,0 +1,25 @@
+{
+  "name": "@recensa/run-record",
+  "version": "0.1.0",
+  "description": "Open, platform-neutral record format and hashing for AI evaluation runs (recensa.run-record/v1).",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "default": "./src/index.mjs"
+    }
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "bin": {
+    "recensa-verify": "./bin/recensa-verify.mjs"
+  }
+}

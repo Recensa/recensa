@@ -1,0 +1,220 @@
+{
+  "spec": "recensa.run-bundle/v1",
+  "run_digest": "bb77440340208868b5765fb336bb706ad4372a020933b10e68968bfcc0ec6440",
+  "record": {
+    "spec": "recensa.run-record/v1",
+    "run_id": "example-platform/run/7f3c",
+    "producer": {
+      "name": "example-eval-platform",
+      "version": "2.4.0"
+    },
+    "status": "completed",
+    "configuration": {
+      "subject": {
+        "model": {
+          "provider": "self-hosted",
+          "name": "open-model-70b-instruct",
+          "revision": "v1.1",
+          "weights_digest": "42444a44fae2ded10b5d9f6df00607ef388591ce9eeb9ca357904cc6adedd5fe"
+        },
+        "agent": {
+          "id": null,
+          "version": null,
+          "config_digest": "ecdb51f48150140468ad6137f1581c9cd6ebc8cfd41c8f40ae8fb47fad3106c0"
+        }
+      },
+      "harness": {
+        "name": "inspect_ai",
+        "version": "0.3.150",
+        "source": {
+          "repository": "https://github.com/UKGovernmentBEIS/inspect_ai",
+          "commit": "0000000000000000000000000000000000000000"
+        },
+        "settings_digest": "9cacad6ebd92a04441d152cc26600471ea9b5046bbb473b37f0cc033ea029b27"
+      },
+      "scorers": [
+        {
+          "id": "match",
+          "type": "deterministic",
+          "name": "match",
+          "version": "0.3.150",
+          "model": null,
+          "config_digest": "26b2647887735b06a3ecb6ec03efd93e51ed7dae3dd1c4245a2c123fe3f270be"
+        },
+        {
+          "id": "model_graded_qa:judge-lab/judge-large@2026-10",
+          "type": "llm_judge",
+          "name": "model_graded_qa",
+          "version": "0.3.150",
+          "model": {
+            "provider": "judge-lab",
+            "name": "judge-large",
+            "revision": "2026-10",
+            "weights_digest": null
+          },
+          "config_digest": "e3bd44835b3f9ff84485a0b42732ba172a1edeb6e914b650badf2ec534acb28e"
+        }
+      ],
+      "suite": {
+        "id": null,
+        "name": "arithmetic-mini",
+        "version": "1",
+        "case_count": 3,
+        "cases_root": "b06232adc08c86143cef8f8ef0a579f11e43372f7788c1bd90a66a2fa9eeaae1"
+      }
+    },
+    "configuration_commitment": "d6be23a935fa5c7eabf2894d7c45cfcac90c70a18c5d583674ad84812572f63f",
+    "results": {
+      "count": 3,
+      "root": "4e43c8e7a06d5237a4e76cf482b4d986691f7feeb32e5a66ac75c48a89444ad4",
+      "summary": {
+        "total_cases": 3,
+        "completed": 3,
+        "passed": 2,
+        "failed": 1,
+        "errored": 0
+      },
+      "reported_score": 0.6667
+    },
+    "started_at": "2026-12-01T09:00:00.000Z",
+    "completed_at": "2026-12-01T09:03:12.000Z"
+  },
+  "anchors": [],
+  "disclosures": {
+    "agent_config": {
+      "system_prompt": "Answer with the number only.",
+      "temperature": 0
+    },
+    "harness_settings": {
+      "epochs": 1,
+      "max_retries": 2,
+      "sandbox": "none"
+    },
+    "scorer_configs": {
+      "match": {
+        "ignore_case": true,
+        "location": "exact"
+      },
+      "model_graded_qa:judge-lab/judge-large@2026-10": {
+        "template": "default",
+        "grade_pattern": "GRADE: ([CI])"
+      }
+    },
+    "cases": {
+      "leaves": [
+        {
+          "key": "arith-002",
+          "salt": "00000000000000000000000000000002",
+          "scorer_id": "match",
+          "case": {
+            "input": [
+              {
+                "role": "user",
+                "content": "What is 9 x 7?"
+              }
+            ],
+            "target": "63"
+          }
+        }
+      ],
+      "proofs": [
+        {
+          "index": 1,
+          "size": 3,
+          "path": [
+            "0ad5b04dfa4fcf3cea2ef118055adede644578c285654cd495dd456eb8c08d59",
+            "14f1211478122760568b0de4fd8a9706d6034a8dc3240a92eb556fecbf02563d"
+          ]
+        }
+      ]
+    },
+    "results": {
+      "leaves": [
+        {
+          "case_key": "arith-001",
+          "attempt": 1,
+          "status": "completed",
+          "input": [
+            {
+              "role": "user",
+              "content": "What is 17 + 25?"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "42"
+            }
+          ],
+          "passed": true,
+          "scores": [
+            {
+              "scorer_id": "match",
+              "metric": "accuracy",
+              "score": 1,
+              "threshold": null,
+              "passed": true
+            }
+          ],
+          "error": null
+        },
+        {
+          "case_key": "arith-002",
+          "attempt": 1,
+          "status": "completed",
+          "input": [
+            {
+              "role": "user",
+              "content": "What is 9 x 7?"
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "64"
+            }
+          ],
+          "passed": false,
+          "scores": [
+            {
+              "scorer_id": "match",
+              "metric": "accuracy",
+              "score": 0,
+              "threshold": null,
+              "passed": false
+            }
+          ],
+          "error": null
+        },
+        {
+          "case_key": "explain-001",
+          "attempt": 1,
+          "status": "completed",
+          "input": [
+            {
+              "role": "user",
+              "content": "Explain carrying in addition to a child."
+            }
+          ],
+          "output": [
+            {
+              "role": "assistant",
+              "content": "When a column adds up to ten or more..."
+            }
+          ],
+          "passed": true,
+          "scores": [
+            {
+              "scorer_id": "model_graded_qa:judge-lab/judge-large@2026-10",
+              "metric": "accuracy",
+              "score": 1,
+              "threshold": null,
+              "passed": true
+            }
+          ],
+          "error": null
+        }
+      ]
+    }
+  }
+}
