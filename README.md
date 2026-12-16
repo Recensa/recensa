@@ -105,10 +105,11 @@ More than 500 automated checks pass across the database, cryptography, networkin
 | --- | --- |
 | [`docs/run-record/v1.md`](docs/run-record/v1.md) | Open run-record format specification (draft) |
 | [`packages/run-record/`](packages/run-record) | Reference implementation and verifier CLI. Zero dependencies, Node 20+ or any browser with WebCrypto |
+| [`samples/`](samples) | Selected platform modules with their tests: run provenance and secure calls to agent endpoints |
 | [`docs/architecture/data-model.md`](docs/architecture/data-model.md) | Data model and tenancy overview |
 | [`docs/BUILD-LOG.md`](docs/BUILD-LOG.md) | Build milestones |
 
-The platform itself (database, execution engine, networking, web app) is private.
+The rest of the platform (database, execution engine, web app) is private.
 
 Verify the reference run bundle offline:
 
@@ -124,4 +125,4 @@ Exit code 0 means verified, 1 failed, 2 intact but not yet anchored.
 
 ---
 
-The run-record format and its reference implementation (`docs/run-record/`, `packages/run-record/`) are licensed under [Apache 2.0](packages/run-record/LICENSE). © 2026 Recensa.
+The run-record format and its reference implementation (`docs/run-record/`, `packages/run-record/`) and the platform samples (`samples/`) are licensed under [Apache 2.0](packages/run-record/LICENSE). © 2026 Recensa.

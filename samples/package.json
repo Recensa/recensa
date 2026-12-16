@@ -1,0 +1,13 @@
+{
+  "name": "@recensa/samples",
+  "private": true,
+  "description": "Selected modules from the Recensa platform, published with their tests.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "dependencies": {
+    "ipaddr.js": "^2.5.0"
+  },
+  "scripts": {
+    "test": "node provenance/run-snapshot.test.mjs && node secure-egress/secure-egress.test.mjs"
+  }
+}

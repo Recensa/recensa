@@ -8,10 +8,12 @@
     "node": ">=20"
   },
   "workspaces": [
-    "packages/run-record"
+    "packages/run-record",
+    "samples"
   ],
   "scripts": {
     "test": "node packages/run-record/examples/make-example.mjs >/dev/null && git diff --exit-code packages/run-record/examples/run-bundle.json",
-    "verify-example": "node packages/run-record/bin/recensa-verify.mjs packages/run-record/examples/run-bundle.json --offline"
+    "verify-example": "node packages/run-record/bin/recensa-verify.mjs packages/run-record/examples/run-bundle.json --offline",
+    "test-samples": "npm test --workspace samples"
   }
 }
